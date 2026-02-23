@@ -1,0 +1,29 @@
+repositories:
+  - name: prom
+    url: https://prometheus-community.github.io/helm-charts
+  - name: nvidia-operator
+    url: https://helm.ngc.nvidia.com/nvidia
+  - name: nvidia-dcgm
+    url: https://nvidia.github.io/dcgm-exporter/helm-charts
+  - name: victoria-metrics
+    url: https://victoriametrics.github.io/helm-charts/
+
+releases:
+  - name: prom-crds
+    chart: prom/prometheus-operator-crds
+    namespace: monitoring
+  - name: vm
+    namespace: monitoring
+    disableValidationOnInstall: true
+    chart: victoria-metrics/victoria-metrics-k8s-stack
+    values:
+    - values/victoria-metrics-k8s-stack.yaml
+  - name: gpu-operator
+    chart: nvidia-operator/gpu-operator
+    namespace: gpu-operator
+    disableValidationOnInstall: true
+    values:
+    - values/gpu-operator.yaml
+    needs:
+    - monitoring/vm
+    - monitoring/prom-crds

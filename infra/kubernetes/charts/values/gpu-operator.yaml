@@ -1,0 +1,9 @@
+driver:
+  enabled: false
+
+toolkit:
+  enabled: false
+
+dcgmExporter:
+  serviceMonitor:
+    enabled: true
