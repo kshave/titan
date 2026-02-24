@@ -1,4 +1,4 @@
-# Infrastructure Setup 
+# Infrastructure Setup
 
 ## Accretion of Titan
 
